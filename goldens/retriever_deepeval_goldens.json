@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "query": "What two-step procedure restarts EngineX after testing?",
+    "ideal_answer": "The two‑step procedure is:\n\n1. **Test** EngineX with `sudo engineext t` (or `sudo engineext t`).  \n2. **Restart** EngineX with `sudo systemctl restart engineix`.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 2,
+    "query": "Set SSH/anywhere, HTTP/80, HTTPS/443 SG, defstorage, none sys, launch Ubuntu EC2, access public IP?",
+    "ideal_answer": "Yes. Create a security group that allows SSH from any source, HTTP on port 80, and HTTPS on port 443 (all from any source). Use the default storage, set “none” for system, and launch an Ubuntu EC2 instance. Once the instance is up, you can reach it via its public IP using SSH, HTTP, or HTTPS.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 3,
+    "query": "Does presenter show AWS login, EC2 launch, Ubuntu, and server naming?",
+    "ideal_answer": "Yes. The presenter describes signing into the AWS console, navigating to EC2, launching an instance, naming the server, and selecting Ubuntu as the OS.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 4,
+    "query": "After chmod 600 key.pm, how did SCP send test.jip to Ubuntu using AWS public IP?",
+    "ideal_answer": "He ran an SCP command that pointed to the private key (key.pm), the source file (test.jip), and the destination user Ubuntu on the AWS server’s public IP, e.g.:\n\n```bash\nscp -i key.pm test.jip Ubuntu@<public‑IP>:/\n```\n\nThis copies test.jip to the Ubuntu user’s directory on the AWS instance using the newly‑restricted key.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 5,
+    "query": "What sequence of commands moves test.j and my key pm to SSH before permission change?",
+    "ideal_answer": "```bash\ncd /path/to/directory          # go to the folder containing test.j\nmv test.j ~/ssh               # move test.j into the SSH directory\nmv ~/Downloads/mykeypm ~/ssh  # move the PM key file into the SSH directory\n```",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 6,
+    "query": "Compare adding allowed hosts entry in settings.py versus not adding it for deployment error.",
+    "ideal_answer": "- **Without an `ALLOWED_HOSTS` entry** – Django rejects any request whose host header (e.g., the server’s IP : 8000) isn’t listed, so the app returns a *DisallowedHost* error and the deployment can’t be accessed.\n\n- **With an `ALLOWED_HOSTS` entry** – Adding the appropriate host (e.g., the IP address, domain, or “*” for all) tells Django the request is permitted, eliminating the error and allowing the site to be served correctly.  \n\n*Note:* Using “*” works for testing but opens the app to any host; in production it’s safer to list only the expected hosts.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 7,
+    "query": "After pending status check, run Django app to view at localhost:8000.",
+    "ideal_answer": "After the pending status checks complete, activate the virtual environment, run the Django project, and navigate to http://localhost:8000 to view the app.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 8,
+    "query": "Which cmd seq installed unjip, unzipped test.jip, removed test.chip, and set up Py env?",
+    "ideal_answer": "The steps are:\n\n1. `sudo app install unjip` – installs **unjip**.  \n2. `sudo unjip test.jip` – unzips the **test.jip** file.  \n3. `sudo rm test.chip` – removes the **test.chip** file.  \n4. `sudo app install Python 3` – installs Python 3.  \n5. `pip install virtualenv` – sets up a Python virtual environment.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 9,
+    "query": "How does selecting T2 micro compare to choosing T3 medium for Ubuntu server 24.04 LTS?",
+    "ideal_answer": "Choosing the **T2 micro** gives you a burstable instance with a very low baseline CPU and minimal memory—good for light, intermittent workloads and typically cheaper.  \nSelecting the **T3 medium** provides a higher baseline CPU and more memory, delivering more consistent performance for moderate, sustained workloads, though it costs more than the T2 micro.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 10,
+    "query": "If unjip lacked sudo, how could you still unzip test.jip?",
+    "ideal_answer": "If unjip lacked sudo, you could still unzip test.jip by ensuring you have read/write permissions on the file and its directory (or moving the file to a location where you have permission) and then running unjip without sudo. Alternatively, you could use a different unzip tool that doesn’t require elevated privileges.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 11,
+    "query": "Describe steps: install nvm, set PATH, nvm install node, npm -g PM2 on Ubuntu?",
+    "ideal_answer": "**Steps to install nvm, Node, and PM2 on Ubuntu**\n\n1. **Install nvm (Node Version Manager)**  \n   ```bash\n   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash\n   ```\n   After the script finishes, close and reopen the terminal or run:\n   ```bash\n   export NVM_DIR=\"$HOME/.nvm\"\n   [ -s \"$NVM_DIR/nvm.sh\" ] && \\. \"$NVM_DIR/nvm.sh\"\n   ```\n\n2. **Set PATH (already handled by the installer)**  \n   The installer automatically adds `~/.nvm/bin` to your shell’s PATH. If you need to verify or add it manually, add the above export lines to `~/.bashrc` or `~/.zshrc`.\n\n3. **Install Node using nvm**  \n   ```bash\n   nvm install node\n   ```\n   This installs the latest LTS version of Node.js and sets it as the default.\n\n4. **Install PM2 globally via npm**  \n   ```bash\n   npm install -g pm2\n   ```\n\n5. **Verify installations**  \n   ```bash\n   node -v\n   npm -v\n   pm2 -v\n   ```\n\nYou now have nvm, Node.js, and PM2 ready to use on Ubuntu.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 12,
+    "query": "If NX server fails after installing engineext, which directory do we cd next?",
+    "ideal_answer": "If the NX server fails after installing engineext, the next step is to change to the **/etc** directory.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 13,
+    "query": "Compare virtual env activation command and PM2 run command.",
+    "ideal_answer": "- **Virtual‑env activation command** – e.g., `source venv/bin/activate`.  \n  *Purpose*: Switches the current shell to use the virtual environment’s Python interpreter and installed packages.  \n  *When used*: Once, before installing Python dependencies (`pip install -r art.ext`). It only affects the shell session.\n\n- **PM2 run command** – e.g., `pm2 start app.js` or `pm2 start npm start`.  \n  *Purpose*: Starts a Node process and keeps it running in the background without tying it to a terminal.  \n  *When used*: After Node and PM2 are installed, to launch the web project on the AWS machine so it runs continuously.\n\n**Comparison**: The activation command prepares the Python environment for dependency installation; the PM2 command launches and manages the running Node application. They address different runtime needs (Python environment setup vs. persistent Node process management) and are invoked at different stages of the deployment workflow.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 14,
+    "query": "What does the speaker first run (sudo rm test.chip) before copying the test chip file?",
+    "ideal_answer": "The speaker first runs **`sudo rm test.chip`** to delete the existing test.chip file before copying the new one.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 15,
+    "query": "Sequence includes cd /etc/engineext/sites-available, sudo rm default, nano edit, search nix proxy 8000, paste code?",
+    "ideal_answer": "Yes. The steps you listed match what’s described in the context:  \n\n1. `cd /etc/engineext/sites-available`  \n2. `sudo rm default` (removing the default file)  \n3. Open the file with `nano` to edit it  \n4. Search for Nix proxy configuration to port 8000  \n5. Paste the found code into the file.",
+    "source": "Session 1.vtt"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "query": "What is the main goal of the video?",
+    "ideal_answer": "The video demonstrates how to deploy a Django website to an AWS EC2 Ubuntu server and configure Nginx as a reverse proxy so the site can be accessed without specifying port 8000.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 2,
+    "query": "Which operating system image and instance type are used for the EC2 instance?",
+    "ideal_answer": "The instructor chooses Ubuntu Server 24.04 LTS. The instance type can stay at the default t2.micro or be changed to something like t3.medium or t2.medium depending on the required resources.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 3,
+    "query": "What kind of key pair is created when launching the EC2 instance and what file do you receive?",
+    "ideal_answer": "A new key pair is created using RSA encryption and given a name such as 'my key pair'. Creating the key pair produces a .pem file that is used to connect to the Ubuntu server.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 4,
+    "query": "Which inbound security group rules are added when launching the EC2 instance?",
+    "ideal_answer": "SSH is enabled for SSH login, HTTP is enabled on port 80 for web access, and HTTPS is enabled on port 443. The source type for these rules is set to Anywhere.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 5,
+    "query": "Why is the project's virtual environment folder excluded when zipping the Django project?",
+    "ideal_answer": "Because a fresh virtual environment will be created on the Ubuntu server, so the local virtual environment folder does not need to be uploaded.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 6,
+    "query": "How is the zipped Django project transferred from the local machine to the AWS Ubuntu server?",
+    "ideal_answer": "The project is zipped locally and copied using SCP with the .pem key to the ubuntu user at the server's public IP, targeting the home directory (for example, ubuntu@<public-ip>:~/).",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 7,
+    "query": "What permissions must be set on the .pem key file before using SSH or SCP, and what command is used?",
+    "ideal_answer": "The key file must be readable and writable only by the user. The command is chmod 600 mykey.pem.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 8,
+    "query": "What error occurs when the Django app is first opened via the public IP on port 8000, and how is it fixed?",
+    "ideal_answer": "Django returns a disallowed host error because the server's IP or hostname is not in ALLOWED_HOSTS. Fix it by editing settings.py (for example, with sudo nano settings.py in the project's core folder) and changing ALLOWED_HOSTS to allow the host or all hosts, then saving and retrying.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 9,
+    "query": "How is port 8000 opened for the Django app on the EC2 instance?",
+    "ideal_answer": "Edit the instance's security group inbound rules and add a custom TCP rule for port 8000 with source type Anywhere, then save the rule.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 10,
+    "query": "Why is PM2 installed and how is the Django app started with it?",
+    "ideal_answer": "PM2 is used so the Django app keeps running in the background without holding the console open. Node is installed via nvm, PM2 is installed with npm install -g pm2, and the app is started with PM2 using the virtual environment's Python and manage.py runserver 0.0.0.0:8000.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 11,
+    "query": "What is Nginx's role in this deployment and which port does it forward traffic to?",
+    "ideal_answer": "Nginx is installed as a web server and reverse proxy that receives requests on the default web port (port 80) and forwards them to the Django app running on port 8000, so users can access the site using just the IP address without :8000.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 12,
+    "query": "How do you install and configure Nginx to proxy requests to the Django app?",
+    "ideal_answer": "Install Nginx with sudo apt install nginx, edit /etc/nginx/sites-available/default (for example, with sudo nano default), replace its configuration with a reverse proxy setup to port 8000 using an underscore (_) as the server_name, test the configuration with sudo nginx -t, and restart Nginx with sudo systemctl restart nginx.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 13,
+    "query": "How do you create and activate a Python virtual environment on the Ubuntu server?",
+    "ideal_answer": "After installing Python 3 and virtual environment support on the server, create the environment (for example, with python3 -m venv venv) and activate it with source venv/bin/activate.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 14,
+    "query": "How are the Django project's dependencies installed on the server?",
+    "ideal_answer": "After activating the virtual environment, run pip install -r requirements.txt; the project's dependencies are installed into that virtual environment.",
+    "source": "Session 1.vtt"
+  },
+  {
+    "id": 15,
+    "query": "What status checks must pass before SSHing into the newly launched EC2 instance?",
+    "ideal_answer": "Wait until the instance's system status check and instance status check both pass (show 'check passed'), then use the instance's public IP and the .pem key to connect as the ubuntu user.",
+    "source": "Session 1.vtt"
+  }
+]

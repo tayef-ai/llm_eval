@@ -1,0 +1,1726 @@
+WEBVTT
+
+00:00:02.399 --> 00:00:05.680
+Uh hello viewers uh today we will deploy
+
+00:00:05.680 --> 00:00:09.040
+a Django site to the AWS.
+
+00:00:09.040 --> 00:00:12.160
+Uh we'll see how actually we can uh
+
+00:00:12.160 --> 00:00:16.080
+deploy site uh in AWS and how actually
+
+00:00:16.080 --> 00:00:21.760
+we can use engineext uh server um to
+
+00:00:21.760 --> 00:00:25.199
+uh get redirect to that site. Okay. So
+
+00:00:25.199 --> 00:00:28.600
+let's start.
+
+00:00:29.439 --> 00:00:32.800
+Okay. So at first we need to go to the
+
+00:00:32.800 --> 00:00:35.840
+uh AWS website and from here actually we
+
+00:00:35.840 --> 00:00:38.160
+need to sign into console and after
+
+00:00:38.160 --> 00:00:40.559
+providing credential we will uh go to
+
+00:00:40.559 --> 00:00:43.920
+the interface of the AWS console. Then
+
+00:00:43.920 --> 00:00:47.200
+here actually we'll see EC2 uh elastic
+
+00:00:47.200 --> 00:00:50.000
+compute cloud uh which actually provides
+
+00:00:50.000 --> 00:00:54.320
+us to create server virtual server um
+
+00:00:54.320 --> 00:00:56.320
+and if you do not get this icon you will
+
+00:00:56.320 --> 00:00:59.359
+just write uh EC2 here in search bar
+
+00:00:59.359 --> 00:01:01.680
+then you will get EC2 here I am just
+
+00:01:01.680 --> 00:01:05.079
+clicking EC2.
+
+00:01:11.280 --> 00:01:16.159
+Um after uh going to EC2 icon then I
+
+00:01:16.159 --> 00:01:21.080
+will click here uh launch instance.
+
+00:01:22.080 --> 00:01:25.520
+So I will give a server name for example
+
+00:01:25.520 --> 00:01:32.159
+my I am giving my server name uh my uh
+
+00:01:32.159 --> 00:01:36.720
+my AWS server or AWS
+
+00:01:36.720 --> 00:01:39.759
+server. So this is my server name. So I
+
+00:01:39.759 --> 00:01:43.040
+will click an image uh which OS I want
+
+00:01:43.040 --> 00:01:45.439
+to install. Uh I will install Ubuntu
+
+00:01:45.439 --> 00:01:48.640
+that's why I am clicking on Ubuntu that
+
+00:01:48.640 --> 00:01:50.479
+after that
+
+00:01:50.479 --> 00:01:54.000
+uh I need to select uh the image uh
+
+00:01:54.000 --> 00:01:56.399
+which version of Ubuntu actually I want
+
+00:01:56.399 --> 00:01:59.119
+to work on here I will select uh this
+
+00:01:59.119 --> 00:02:06.079
+Ubuntu server 24.04 04 LTS uh this uh
+
+00:02:06.079 --> 00:02:09.679
+server actually I will choose and then
+
+00:02:09.679 --> 00:02:12.679
+um
+
+00:02:13.520 --> 00:02:16.800
+confirm changes I need to click okay
+
+00:02:16.800 --> 00:02:19.920
+then actually uh here uh I need to
+
+00:02:19.920 --> 00:02:22.000
+select the instant type here I can keep
+
+00:02:22.000 --> 00:02:24.560
+by default T2 micro or you can change
+
+00:02:24.560 --> 00:02:26.160
+the instance type for example you can
+
+00:02:26.160 --> 00:02:29.120
+select T3 medium or T2 medium this kind
+
+00:02:29.120 --> 00:02:31.040
+of instance depending on the instance
+
+00:02:31.040 --> 00:02:33.920
+type actually we will get uh resources
+
+00:02:33.920 --> 00:02:37.599
+on your on this uh cloud then we need to
+
+00:02:37.599 --> 00:02:41.760
+create an key pair uh name so here I
+
+00:02:41.760 --> 00:02:45.040
+just will create a new key pair
+
+00:02:45.040 --> 00:02:47.440
+I will use RS encryption you can use
+
+00:02:47.440 --> 00:02:50.160
+this encryption technique also uh I will
+
+00:02:50.160 --> 00:02:54.560
+just give a key pair name uh
+
+00:02:54.560 --> 00:02:57.840
+my key pair or whatever my key I'm
+
+00:02:57.840 --> 00:03:00.959
+giving this name so I will just create
+
+00:03:00.959 --> 00:03:03.760
+key pair. Okay. When actually I will
+
+00:03:03.760 --> 00:03:07.760
+create key pair, I will get a PM file.
+
+00:03:07.760 --> 00:03:11.920
+Uh this is the uh public key. Okay. So
+
+00:03:11.920 --> 00:03:14.080
+and private keys will be available on
+
+00:03:14.080 --> 00:03:17.599
+the Ubuntu server. So I I need to access
+
+00:03:17.599 --> 00:03:21.200
+uh using this uh public key to the
+
+00:03:21.200 --> 00:03:23.440
+Ubuntu server.
+
+00:03:23.440 --> 00:03:27.599
+So uh then actually uh I will actually
+
+00:03:27.599 --> 00:03:29.599
+in network settings actually I will
+
+00:03:29.599 --> 00:03:33.040
+click edit here. I will uh virtual
+
+00:03:33.040 --> 00:03:37.840
+private cloud. I I can uh select default
+
+00:03:37.840 --> 00:03:40.319
+cloud. Okay. So you can create cloud
+
+00:03:40.319 --> 00:03:42.560
+also but for now I am just using default
+
+00:03:42.560 --> 00:03:44.640
+cloud. Here subnet I I will be using
+
+00:03:44.640 --> 00:03:46.799
+default subnet
+
+00:03:46.799 --> 00:03:49.519
+and I will keep auto assign public IP
+
+00:03:49.519 --> 00:03:52.799
+enable and I need to create security
+
+00:03:52.799 --> 00:03:54.879
+group that actually will work as
+
+00:03:54.879 --> 00:03:58.640
+firewall uh to access to this crowd uh
+
+00:03:58.640 --> 00:04:01.599
+console. Then actually here I need to
+
+00:04:01.599 --> 00:04:04.799
+provide some uh security rule. Uh for
+
+00:04:04.799 --> 00:04:07.840
+example for SSH login I need to select
+
+00:04:07.840 --> 00:04:11.200
+SSH and source type should be anywhere.
+
+00:04:11.200 --> 00:04:14.080
+Uh and and more rules actually I can add
+
+00:04:14.080 --> 00:04:18.160
+for example I will add uh HTTP for HTTP
+
+00:04:18.160 --> 00:04:20.560
+access.
+
+00:04:20.560 --> 00:04:24.000
+Okay. And HTTP run on 80 port by
+
+00:04:24.000 --> 00:04:27.120
+default. Then here also I just uh click
+
+00:04:27.120 --> 00:04:31.199
+anywhere. uh that's so that any from any
+
+00:04:31.199 --> 00:04:32.800
+uh
+
+00:04:32.800 --> 00:04:36.080
+uh uh server or any client actually we
+
+00:04:36.080 --> 00:04:39.520
+can access to this uh console then uh
+
+00:04:39.520 --> 00:04:42.000
+that is to the server then I just create
+
+00:04:42.000 --> 00:04:43.919
+another security group that should be
+
+00:04:43.919 --> 00:04:46.919
+https
+
+00:04:48.560 --> 00:04:52.400
+this one uh http it runs on this port
+
+00:04:52.400 --> 00:04:57.040
+443 here also I just uh keep anywhere uh
+
+00:04:57.040 --> 00:05:01.040
+as uh source type and then actually I
+
+00:05:01.040 --> 00:05:03.600
+can I can the configure storage I can
+
+00:05:03.600 --> 00:05:06.000
+keep this default config configure
+
+00:05:06.000 --> 00:05:09.600
+storage and while system I should keep
+
+00:05:09.600 --> 00:05:13.360
+none and uh I think everything is set to
+
+00:05:13.360 --> 00:05:16.080
+uh run this server Ubuntu server on this
+
+00:05:16.080 --> 00:05:22.360
+uh EC2 machine so let's launch instant
+
+00:05:32.400 --> 00:05:34.800
+Okay, it is taking time to launching the
+
+00:05:34.800 --> 00:05:37.800
+instance.
+
+00:05:42.160 --> 00:05:44.160
+Okay, fine. Our instance has been
+
+00:05:44.160 --> 00:05:48.160
+created. So if we go to instance our
+
+00:05:48.160 --> 00:05:51.720
+created instance.
+
+00:05:57.919 --> 00:06:01.039
+So this is our public IP. So through
+
+00:06:01.039 --> 00:06:04.160
+this IP actually will access to this uh
+
+00:06:04.160 --> 00:06:08.160
+console uh to this server. Then uh uh
+
+00:06:08.160 --> 00:06:11.039
+you see there is status and alarms. So
+
+00:06:11.039 --> 00:06:13.520
+this stat now actually you see system
+
+00:06:13.520 --> 00:06:16.000
+status check is pending uh instance
+
+00:06:16.000 --> 00:06:18.560
+status check uh it's pending actually it
+
+00:06:18.560 --> 00:06:20.639
+will be checked this uh options will be
+
+00:06:20.639 --> 00:06:22.479
+checked then actually we can access to
+
+00:06:22.479 --> 00:06:24.960
+this server right so our instance is
+
+00:06:24.960 --> 00:06:29.120
+created so now actually let's uh go to a
+
+00:06:29.120 --> 00:06:31.840
+Django app and we'll run that Django app
+
+00:06:31.840 --> 00:06:34.560
+and we will actually make uh jeep of
+
+00:06:34.560 --> 00:06:37.600
+this of that uh app and we will deploy
+
+00:06:37.600 --> 00:06:40.560
+that app to this AWS console All right.
+
+00:06:40.560 --> 00:06:44.039
+So, let's go.
+
+00:06:52.560 --> 00:06:55.120
+Uh here in this folder I have a test
+
+00:06:55.120 --> 00:06:58.400
+project. So this project actually if I
+
+00:06:58.400 --> 00:07:01.360
+run this project cmd
+
+00:07:01.360 --> 00:07:03.919
+uh if if I just activate the virtual
+
+00:07:03.919 --> 00:07:08.160
+environment benb scripts
+
+00:07:08.160 --> 00:07:10.319
+activate
+
+00:07:10.319 --> 00:07:15.639
+then if I just run this project
+
+00:07:24.800 --> 00:07:29.520
+and if I go to uh this local host okay
+
+00:07:29.520 --> 00:07:32.960
+with port 8,000 then we can see this app
+
+00:07:32.960 --> 00:07:35.039
+uh here actually three students name and
+
+00:07:35.039 --> 00:07:36.800
+their corresponding results are there in
+
+00:07:36.800 --> 00:07:39.840
+this website actually I will deploy this
+
+00:07:39.840 --> 00:07:42.639
+website to the Amazon web service
+
+00:07:42.639 --> 00:07:45.840
+console or server whatever so let's do
+
+00:07:45.840 --> 00:07:47.680
+it
+
+00:07:47.680 --> 00:07:50.639
+okay so actually at first uh we will
+
+00:07:50.639 --> 00:07:54.639
+chip uh this uh project so here actually
+
+00:07:54.639 --> 00:07:57.199
+uh in chip folder. Uh we will not keep
+
+00:07:57.199 --> 00:07:59.199
+this virtual environment folder.
+
+00:07:59.199 --> 00:08:02.479
+Actually we will uh
+
+00:08:02.479 --> 00:08:04.639
+uh create virtual environment on our
+
+00:08:04.639 --> 00:08:08.960
+Ubuntu server. So I just ignore uh this
+
+00:08:08.960 --> 00:08:13.400
+uh folder and make chip.
+
+00:08:17.599 --> 00:08:19.440
+Okay.
+
+00:08:19.440 --> 00:08:23.800
+So uh
+
+00:08:24.240 --> 00:08:27.240
+okay
+
+00:08:29.199 --> 00:08:32.240
+let's see uh that our status is okay or
+
+00:08:32.240 --> 00:08:35.440
+not. Uh here we can see if I just give a
+
+00:08:35.440 --> 00:08:38.440
+reload
+
+00:08:57.279 --> 00:08:59.760
+Now you see check passed for both the
+
+00:08:59.760 --> 00:09:03.279
+options. Now our uh EC2 instance or
+
+00:09:03.279 --> 00:09:06.240
+server is ready to get access. So we
+
+00:09:06.240 --> 00:09:09.920
+will do access uh using our uh uh this
+
+00:09:09.920 --> 00:09:14.080
+PM key from the uh console. Okay. Uh
+
+00:09:14.080 --> 00:09:18.880
+let's go. So um at first actually we
+
+00:09:18.880 --> 00:09:24.160
+will uh take this test chip to the uh uh
+
+00:09:24.160 --> 00:09:28.640
+uh Linux uh SSH folder uh and then
+
+00:09:28.640 --> 00:09:32.160
+actually using SCP protocol uh actually
+
+00:09:32.160 --> 00:09:35.760
+and uh and the key uh we will actually
+
+00:09:35.760 --> 00:09:39.519
+access to the uh server AWS server and
+
+00:09:39.519 --> 00:09:42.160
+Ubuntu server and we will send those
+
+00:09:42.160 --> 00:09:44.800
+this uh GIF file to that server. Okay,
+
+00:09:44.800 --> 00:09:49.240
+let's see. I just write WSL.
+
+00:10:07.200 --> 00:10:11.080
+It's coming. Ah.
+
+00:10:16.362 --> 00:10:18.382
+[snorts]
+
+00:10:23.440 --> 00:10:28.399
+Okay. So here actually if we go to our
+
+00:10:28.399 --> 00:10:32.079
+uh uh this home home directory and if we
+
+00:10:32.079 --> 00:10:36.160
+just cd. SSH folder. Uh then if if you
+
+00:10:36.160 --> 00:10:39.920
+just see ll you see there is a test.j I
+
+00:10:39.920 --> 00:10:42.640
+have kept it before. So at first I will
+
+00:10:42.640 --> 00:10:45.839
+uh remove uh this uh jeep file and then
+
+00:10:45.839 --> 00:10:47.839
+actually again we will move this chip
+
+00:10:47.839 --> 00:10:50.480
+file to this location. Right? So I will
+
+00:10:50.480 --> 00:10:56.720
+just uh write sudo uh rm test dot chip.
+
+00:10:56.720 --> 00:10:58.320
+Uh
+
+00:10:58.320 --> 00:11:02.079
+so so this is okay. Now if you see there
+
+00:11:02.079 --> 00:11:06.399
+is no uh test.g file. So again I will uh
+
+00:11:06.399 --> 00:11:12.440
+I will go to this uh location. So
+
+00:11:13.120 --> 00:11:17.320
+I just copy this path
+
+00:11:18.880 --> 00:11:21.519
+and I just go to cd
+
+00:11:21.519 --> 00:11:25.200
+this one. Uh okay then if you see there
+
+00:11:25.200 --> 00:11:29.839
+is a uh test.j this uh file. Okay. We
+
+00:11:29.839 --> 00:11:33.200
+will move to this file. Move
+
+00:11:33.200 --> 00:11:36.480
+test test.j
+
+00:11:36.480 --> 00:11:40.959
+to uh to our home directory of Linux
+
+00:11:40.959 --> 00:11:45.920
+system home uh ssh.
+
+00:11:45.920 --> 00:11:52.079
+Okay. Now uh if we uh move to uh the cd
+
+00:11:52.079 --> 00:11:54.480
+uh
+
+00:11:54.480 --> 00:11:57.040
+okay uh if I just see the list you see
+
+00:11:57.040 --> 00:11:59.760
+test.j GI this file is available here.
+
+00:11:59.760 --> 00:12:04.720
+Now actually we'll uh go to the PM PM
+
+00:12:04.720 --> 00:12:07.279
+that file that folder that file location
+
+00:12:07.279 --> 00:12:10.959
+and we'll also move that PM file uh to
+
+00:12:10.959 --> 00:12:14.240
+this SSH folder. So this PM file
+
+00:12:14.240 --> 00:12:17.279
+actually is available in this downloads
+
+00:12:17.279 --> 00:12:20.800
+folder and the uh
+
+00:12:20.800 --> 00:12:24.480
+uh my uh
+
+00:12:24.480 --> 00:12:28.560
+I have given the name uh my key isn't
+
+00:12:28.560 --> 00:12:32.560
+it? So my key pm. So I just open WSL
+
+00:12:32.560 --> 00:12:35.760
+here and
+
+00:12:35.760 --> 00:12:43.440
+um and I just uh move move uh move uh my
+
+00:12:43.440 --> 00:12:45.279
+key
+
+00:12:45.279 --> 00:12:48.880
+pm this file to
+
+00:12:48.880 --> 00:12:52.000
+uh this location SSH. Right? So if I if
+
+00:12:52.000 --> 00:12:57.519
+I uh go to this location cd uh ssh
+
+00:12:57.519 --> 00:13:00.240
+then uh if I see the ll you see there is
+
+00:13:00.240 --> 00:13:03.920
+a mykeyp file this file has come to this
+
+00:13:03.920 --> 00:13:07.200
+location actually now we changed the uh
+
+00:13:07.200 --> 00:13:08.720
+permission we need to change the
+
+00:13:08.720 --> 00:13:12.240
+permission of this file. So we can
+
+00:13:12.240 --> 00:13:14.079
+actually change the permission if we
+
+00:13:14.079 --> 00:13:19.680
+just write uh ch mode uh 600 uh that
+
+00:13:19.680 --> 00:13:22.800
+means only read write uh permission will
+
+00:13:22.800 --> 00:13:25.839
+be given to the user. So I have uh
+
+00:13:25.839 --> 00:13:29.440
+changed the permission to 600 then I
+
+00:13:29.440 --> 00:13:33.120
+just give the file name my
+
+00:13:33.120 --> 00:13:35.440
+key.pm.
+
+00:13:35.440 --> 00:13:38.720
+Okay. Now if you see again you see the
+
+00:13:38.720 --> 00:13:40.720
+uh permission of this file has been
+
+00:13:40.720 --> 00:13:43.680
+changed right. So now actually uh we
+
+00:13:43.680 --> 00:13:46.720
+will connect to the AWS server using
+
+00:13:46.720 --> 00:13:49.839
+public IP and we will send this test.jip
+
+00:13:49.839 --> 00:13:52.880
+file to that server. Uh let's see how
+
+00:13:52.880 --> 00:13:56.639
+actually I can do this. So at first I
+
+00:13:56.639 --> 00:13:58.639
+need to copy the IP address of the
+
+00:13:58.639 --> 00:14:01.279
+server uh public IP. This public IP
+
+00:14:01.279 --> 00:14:04.304
+address I need to copy.
+
+00:14:04.304 --> 00:14:10.040
+[clears throat] I just uh stop this.
+
+00:14:10.880 --> 00:14:16.240
+Okay. So I just need to write uh SCP
+
+00:14:16.240 --> 00:14:23.120
+uh I. So my key my key is uh my key.pm
+
+00:14:23.120 --> 00:14:24.720
+PM
+
+00:14:24.720 --> 00:14:28.160
+and the file name that is jeep file test
+
+00:14:28.160 --> 00:14:32.320
+dot uh jeep and
+
+00:14:32.320 --> 00:14:35.600
+uh and I need to write the server name
+
+00:14:35.600 --> 00:14:38.720
+that is Ubuntu. This is the user Ubuntu
+
+00:14:38.720 --> 00:14:42.800
+and my IP address this IP address. Okay.
+
+00:14:42.800 --> 00:14:46.800
+So now if I just run so
+
+00:14:46.800 --> 00:14:50.560
+okay. So uh this file has been
+
+00:14:50.560 --> 00:14:52.639
+transferred to this location. If I want
+
+00:14:52.639 --> 00:14:56.000
+to see, okay, if I want to access to the
+
+00:14:56.000 --> 00:14:58.480
+uh Ubuntu server, I just need to write
+
+00:14:58.480 --> 00:15:00.800
+command sshi
+
+00:15:00.800 --> 00:15:05.600
+uh my key.pm.
+
+00:15:05.600 --> 00:15:09.120
+I just write the Ubuntu my user Ubuntu
+
+00:15:09.120 --> 00:15:12.160
+username and at the rate. So this is the
+
+00:15:12.160 --> 00:15:17.480
+IP. So uh yes.
+
+00:15:17.920 --> 00:15:20.480
+Okay. See now I have access to the
+
+00:15:20.480 --> 00:15:25.440
+Ubuntu server in AWS. And if you see ll
+
+00:15:25.440 --> 00:15:28.079
+uh you see
+
+00:15:28.079 --> 00:15:30.480
+uh [sighs]
+
+00:15:30.480 --> 00:15:32.730
+uh
+
+00:15:32.730 --> 00:15:34.399
+[gasps]
+
+00:15:34.399 --> 00:15:35.920
+uh
+
+00:15:35.920 --> 00:15:40.040
+I think uh
+
+00:15:42.160 --> 00:15:45.519
+okay I think my uh that test.g file has
+
+00:15:45.519 --> 00:15:48.959
+not come to this location. Okay. Uh,
+
+00:15:48.959 --> 00:15:52.320
+okay. I just uh write exit. Okay. I go
+
+00:15:52.320 --> 00:15:54.480
+to my user
+
+00:15:54.480 --> 00:15:57.440
+uh again. So I just I think I need to
+
+00:15:57.440 --> 00:16:00.720
+give here a colon and and the home
+
+00:16:00.720 --> 00:16:02.720
+directory. That's why I just need to
+
+00:16:02.720 --> 00:16:04.959
+write this home directory. And I think
+
+00:16:04.959 --> 00:16:07.360
+now it will work. Okay. Yes. Now
+
+00:16:07.360 --> 00:16:09.680
+actually test GP test jeep this file has
+
+00:16:09.680 --> 00:16:12.639
+been gone to uh the server. Now actually
+
+00:16:12.639 --> 00:16:16.800
+I can access uh using my SSH. Okay. Now
+
+00:16:16.800 --> 00:16:19.600
+if I just see ll you see test.jip is
+
+00:16:19.600 --> 00:16:22.800
+here. Okay. So I will just create an app
+
+00:16:22.800 --> 00:16:25.360
+and I create a folder and I will
+
+00:16:25.360 --> 00:16:27.759
+transfer this chip file to that folder.
+
+00:16:27.759 --> 00:16:30.399
+So I just write make
+
+00:16:30.399 --> 00:16:33.199
+uh app. I just give the folder name app
+
+00:16:33.199 --> 00:16:38.000
+and I just move uh move test
+
+00:16:38.000 --> 00:16:43.199
+uh jeep uh to this folder app. Okay. Now
+
+00:16:43.199 --> 00:16:47.839
+if you scroll to CD app now uh CD sorry
+
+00:16:47.839 --> 00:16:51.360
+CD app now uh if you see the list then
+
+00:16:51.360 --> 00:16:54.160
+you see test.jip chip is available here
+
+00:16:54.160 --> 00:16:56.800
+actually. Now actually I need to unzip
+
+00:16:56.800 --> 00:16:59.600
+uh this file. Okay, for unziping this
+
+00:16:59.600 --> 00:17:02.000
+file
+
+00:17:02.000 --> 00:17:07.600
+I need to uh uh install uh uh uh if I
+
+00:17:07.600 --> 00:17:12.480
+just uh write sudo unjip sudo
+
+00:17:12.480 --> 00:17:16.959
+unjip uh test dot
+
+00:17:16.959 --> 00:17:22.400
+jip uh okay you see unjip uh not found
+
+00:17:22.400 --> 00:17:24.799
+here actually we need to install anjip
+
+00:17:24.799 --> 00:17:29.600
+so sudo apt anjip I need to install uh
+
+00:17:29.600 --> 00:17:32.600
+unjip
+
+00:17:33.280 --> 00:17:36.280
+sudo
+
+00:17:36.320 --> 00:17:38.320
+uh sudo
+
+00:17:38.320 --> 00:17:40.799
+app install
+
+00:17:40.799 --> 00:17:43.799
+unjip.
+
+00:17:43.840 --> 00:17:46.880
+Okay, unjip has been installed uh to
+
+00:17:46.880 --> 00:17:50.400
+this server. Now actually I can unzip uh
+
+00:17:50.400 --> 00:17:54.160
+sudo uh unjip
+
+00:17:54.160 --> 00:17:58.000
+test dot uh chip this file. Okay. So you
+
+00:17:58.000 --> 00:18:01.679
+see now it has I have unjipped uh this
+
+00:18:01.679 --> 00:18:04.720
+test.jip file and I have got all the
+
+00:18:04.720 --> 00:18:08.320
+required files. Right. So now actually I
+
+00:18:08.320 --> 00:18:11.760
+need to uh remove this chip file. So I
+
+00:18:11.760 --> 00:18:15.520
+will write uh sudo
+
+00:18:15.520 --> 00:18:19.440
+rm test dot chip. I do not require this
+
+00:18:19.440 --> 00:18:22.720
+chip file. So this file is removed. And
+
+00:18:22.720 --> 00:18:25.360
+then I need to install the Python to
+
+00:18:25.360 --> 00:18:28.320
+actually run this app. Okay. So, Python
+
+00:18:28.320 --> 00:18:30.559
+is not installed in this virtual
+
+00:18:30.559 --> 00:18:33.280
+machine. So, I need to write the command
+
+00:18:33.280 --> 00:18:36.960
+sudo app install
+
+00:18:36.960 --> 00:18:39.960
+Python
+
+00:18:40.320 --> 00:18:42.559
+uh Python 3 has installation. Okay. I
+
+00:18:42.559 --> 00:18:46.160
+think uh I need to write Python 3.
+
+00:18:46.160 --> 00:18:49.200
+Python 3. And I need to give command.
+
+00:18:49.200 --> 00:18:54.000
+Yes. Right. So, okay. So, Python 3 is
+
+00:18:54.000 --> 00:18:57.200
+installed. Now, uh I can uh I need to
+
+00:18:57.200 --> 00:19:00.240
+install virtual environment. So, I just
+
+00:19:00.240 --> 00:19:03.280
+write pip uh install virtual
+
+00:19:03.280 --> 00:19:08.600
+environment. Virtual env.
+
+00:19:11.679 --> 00:19:14.320
+Okay. I just uh need to run this
+
+00:19:14.320 --> 00:19:17.679
+command. sudo app.
+
+00:19:17.679 --> 00:19:19.679
+Uh, install
+
+00:19:19.679 --> 00:19:22.240
+Python
+
+00:19:22.240 --> 00:19:25.240
+3P.
+
+00:19:25.840 --> 00:19:29.400
+Python 3P
+
+00:19:35.840 --> 00:19:41.000
+sudo app install Python 3.
+
+00:19:41.520 --> 00:19:47.799
+So sudo app install python
+
+00:19:49.280 --> 00:19:52.240
+3p uh
+
+00:19:52.240 --> 00:19:56.160
+uh package python 3p has no installation
+
+00:19:56.160 --> 00:20:00.799
+candidate. Okay. So,
+
+00:20:00.799 --> 00:20:04.880
+okay, I just write sudo at
+
+00:20:04.880 --> 00:20:09.640
+install virtual env
+
+00:20:12.559 --> 00:20:16.400
+to locate package virtual env.
+
+00:20:16.400 --> 00:20:20.640
+Okay, let's uh search to uh Germany how
+
+00:20:20.640 --> 00:20:25.799
+actually we can install virtually NB2
+
+00:20:26.000 --> 00:20:29.960
+uh Ubuntu server
+
+00:20:48.559 --> 00:20:52.880
+Oh, I just need to uh write this uh
+
+00:20:52.880 --> 00:20:55.600
+comment. Okay. Uh sudo app update. After
+
+00:20:55.600 --> 00:20:57.919
+that actually it will work, right? So
+
+00:20:57.919 --> 00:21:01.200
+sudo app update. And now actually I need
+
+00:21:01.200 --> 00:21:03.919
+to write uh
+
+00:21:03.919 --> 00:21:09.559
+uh uh this one uh
+
+00:21:09.919 --> 00:21:11.919
+okay
+
+00:21:11.919 --> 00:21:14.720
+okay now you'll see that virtual 3
+
+00:21:14.720 --> 00:21:19.880
+should be installed okay uh yes
+
+00:21:21.360 --> 00:21:24.360
+Oh.
+
+00:21:42.000 --> 00:21:44.799
+Okay. So I think virtual 3 has been
+
+00:21:44.799 --> 00:21:48.640
+installed. Now if I uh uh create the
+
+00:21:48.640 --> 00:21:51.840
+virtual environment then I need to write
+
+00:21:51.840 --> 00:21:56.400
+the command uh write the com source
+
+00:21:56.400 --> 00:22:04.240
+source uh v NV uh venv um uh bin and
+
+00:22:04.240 --> 00:22:06.799
+then activate uh actually at first I
+
+00:22:06.799 --> 00:22:10.760
+need to create a virtual env
+
+00:22:11.679 --> 00:22:14.720
+uh env.
+
+00:22:14.720 --> 00:22:17.679
+So I have created a virtual ENV. Then I
+
+00:22:17.679 --> 00:22:20.240
+need to activate this virtual env. So
+
+00:22:20.240 --> 00:22:24.320
+the command is source or uh source
+
+00:22:24.320 --> 00:22:27.200
+uh VNV
+
+00:22:27.200 --> 00:22:30.799
+uh bin then activate.
+
+00:22:30.799 --> 00:22:32.640
+Okay. So I have activated the virtual
+
+00:22:32.640 --> 00:22:37.679
+environment. Now uh I have a uh art.ext
+
+00:22:37.679 --> 00:22:40.640
+file. In this file actually I have uh
+
+00:22:40.640 --> 00:22:42.559
+kept all the dependencies of this
+
+00:22:42.559 --> 00:22:44.480
+project. So I need to install these
+
+00:22:44.480 --> 00:22:49.360
+dependencies. So I need to write uh pip
+
+00:22:49.360 --> 00:22:50.960
+uh
+
+00:22:50.960 --> 00:22:53.840
+uh pip install
+
+00:22:53.840 --> 00:22:57.360
+r uh art.ext.
+
+00:22:57.360 --> 00:23:00.320
+Okay. So I need to write this command
+
+00:23:00.320 --> 00:23:03.360
+and all these uh dependencies will be
+
+00:23:03.360 --> 00:23:05.600
+installed to this virtual environment.
+
+00:23:05.600 --> 00:23:11.760
+Okay. So u so now if I uh if I uh want
+
+00:23:11.760 --> 00:23:17.039
+to run uh this uh project or web uh or
+
+00:23:17.039 --> 00:23:21.840
+side to this uh AWS machine that after
+
+00:23:21.840 --> 00:23:27.039
+that I need to use the uh PM2 so that
+
+00:23:27.039 --> 00:23:31.360
+without uh uh so that without actually
+
+00:23:31.360 --> 00:23:34.960
+uh holding the console actually my uh
+
+00:23:34.960 --> 00:23:37.520
+project will run. So that's why actually
+
+00:23:37.520 --> 00:23:40.480
+I need to install PM2. Before installing
+
+00:23:40.480 --> 00:23:46.400
+PM2 I need to install u uh node. So so
+
+00:23:46.400 --> 00:23:49.440
+for installing node I will use uh node
+
+00:23:49.440 --> 00:23:53.440
+nvm node version manager. So
+
+00:23:53.440 --> 00:23:56.640
+um then uh let's see how actually we can
+
+00:23:56.640 --> 00:24:02.080
+get nvm. So if if you just write here uh
+
+00:24:02.080 --> 00:24:07.039
+um install install install nvm nvm in uh
+
+00:24:07.039 --> 00:24:11.320
+Ubuntu will get the command
+
+00:24:15.840 --> 00:24:18.480
+uh this command. Okay. So I just copy
+
+00:24:18.480 --> 00:24:23.039
+this command and I just write here.
+
+00:24:23.039 --> 00:24:25.919
+Okay. So now npvm will be installed in
+
+00:24:25.919 --> 00:24:29.039
+my server.
+
+00:24:29.279 --> 00:24:32.559
+Okay, I just uh use this uh path
+
+00:24:32.559 --> 00:24:34.559
+variable
+
+00:24:34.559 --> 00:24:36.159
+uh
+
+00:24:36.159 --> 00:24:39.520
+to copy this one to the uh environment
+
+00:24:39.520 --> 00:24:44.240
+path edit copy. So I just write and
+
+00:24:44.240 --> 00:24:47.840
+enter. Okay, so my path variable is set.
+
+00:24:47.840 --> 00:24:51.919
+Then actually what I will do uh I will
+
+00:24:51.919 --> 00:24:54.960
+uh install the node using nvm package
+
+00:24:54.960 --> 00:24:58.320
+manager. npvm install
+
+00:24:58.320 --> 00:25:01.320
+node.
+
+00:25:02.320 --> 00:25:05.520
+So node will be installed and after
+
+00:25:05.520 --> 00:25:08.880
+installing node uh let's see the node
+
+00:25:08.880 --> 00:25:11.840
+version.
+
+00:25:11.840 --> 00:25:14.720
+Okay. So this is the node version and
+
+00:25:14.720 --> 00:25:18.159
+now actually uh
+
+00:25:18.159 --> 00:25:22.400
+uh um I will install the p2 uh for
+
+00:25:22.400 --> 00:25:25.600
+running my uh project. So I will just
+
+00:25:25.600 --> 00:25:29.840
+write uh npm node package manager
+
+00:25:29.840 --> 00:25:32.799
+uh install
+
+00:25:32.799 --> 00:25:37.679
+g PM2 right. So this PM2 will be
+
+00:25:37.679 --> 00:25:42.520
+installed in my machine then
+
+00:25:44.799 --> 00:25:49.279
+okay. So uh after the then actually we
+
+00:25:49.279 --> 00:25:53.200
+need to start uh the PM2
+
+00:25:53.200 --> 00:25:57.039
+uh uh so before uh let's see PM2 status
+
+00:25:57.039 --> 00:26:00.279
+at first
+
+00:26:00.880 --> 00:26:04.159
+PM2 status.
+
+00:26:04.159 --> 00:26:07.600
+So you see no process is running. So
+
+00:26:07.600 --> 00:26:10.880
+what we we need to run our app. So if we
+
+00:26:10.880 --> 00:26:14.640
+just if we uh if we run our app then we
+
+00:26:14.640 --> 00:26:17.520
+actually we actually need to write this
+
+00:26:17.520 --> 00:26:22.320
+command uh pm2 start at first uh let's
+
+00:26:22.320 --> 00:26:27.080
+take a refresh uh
+
+00:26:28.480 --> 00:26:32.200
+uh this one
+
+00:26:33.200 --> 00:26:36.320
+sudo app update. So I just at first take
+
+00:26:36.320 --> 00:26:40.480
+a refresh. Okay, then actually I just
+
+00:26:40.480 --> 00:26:43.120
+write the comment pm2
+
+00:26:43.120 --> 00:26:44.720
+um
+
+00:26:44.720 --> 00:26:46.320
+pm2
+
+00:26:46.320 --> 00:26:48.240
+uh start
+
+00:26:48.240 --> 00:26:50.080
+v
+
+00:26:50.080 --> 00:26:54.799
+uh then bin python
+
+00:26:54.799 --> 00:26:59.760
+uh python then give a name to the
+
+00:26:59.760 --> 00:27:04.000
+process name should be uh any name
+
+00:27:04.000 --> 00:27:05.600
+actually you can provide for our
+
+00:27:05.600 --> 00:27:08.159
+convenience I am just writing
+
+00:27:08.159 --> 00:27:12.480
+uh in 8,000 port our uh project will run
+
+00:27:12.480 --> 00:27:18.240
+then uh I just write uh manage py
+
+00:27:18.240 --> 00:27:20.080
+uh manage
+
+00:27:20.080 --> 00:27:23.840
+py uh run server
+
+00:27:23.840 --> 00:27:26.720
+uh bar in 0.0.0
+
+00:27:26.720 --> 00:27:29.720
+0.0
+
+00:27:29.760 --> 00:27:33.440
+uh this port 8,000 port. Let's see.
+
+00:27:33.440 --> 00:27:37.120
+Okay. Now see uh this app has run on
+
+00:27:37.120 --> 00:27:40.640
+this port. Since uh we we do not uh open
+
+00:27:40.640 --> 00:27:43.120
+this port to the to to our security
+
+00:27:43.120 --> 00:27:44.960
+group then actually we will go to
+
+00:27:44.960 --> 00:27:47.279
+security group and we will open this
+
+00:27:47.279 --> 00:27:50.000
+port. Okay. So
+
+00:27:50.000 --> 00:27:52.400
+okay here you will see if we go to
+
+00:27:52.400 --> 00:27:54.000
+security
+
+00:27:54.000 --> 00:27:56.320
+uh here uh we need to add security
+
+00:27:56.320 --> 00:27:59.440
+groups right for running the uh 8,000
+
+00:27:59.440 --> 00:28:04.480
+route running the project in 8,000 port
+
+00:28:04.480 --> 00:28:06.399
+okay so let's see let's go to the
+
+00:28:06.399 --> 00:28:10.399
+security port and here uh I need to
+
+00:28:10.399 --> 00:28:13.520
+write a inbound rules I just edit
+
+00:28:13.520 --> 00:28:15.760
+inbound rules and I will give an edit
+
+00:28:15.760 --> 00:28:18.640
+rules custom TCP should be Here I need
+
+00:28:18.640 --> 00:28:22.480
+to give the port. Port should be 8,000
+
+00:28:22.480 --> 00:28:26.640
+8,000 and and here I can anywhere. Okay.
+
+00:28:26.640 --> 00:28:30.240
+So I just save this rule. Okay. My rule
+
+00:28:30.240 --> 00:28:36.240
+is saved. Now uh if I go to uh
+
+00:28:36.240 --> 00:28:38.739
+uh
+
+00:28:38.739 --> 00:28:40.640
+[snorts] if I go to this IP address and
+
+00:28:40.640 --> 00:28:45.880
+let's see our app is running or not.
+
+00:28:51.679 --> 00:28:53.919
+So I have copied the IP address and just
+
+00:28:53.919 --> 00:29:00.240
+I just write uh colon 800.
+
+00:29:00.240 --> 00:29:03.520
+You see our app is well running on this
+
+00:29:03.520 --> 00:29:06.399
+uh server. But here I'm getting an error
+
+00:29:06.399 --> 00:29:09.120
+because uh allowed host actually I need
+
+00:29:09.120 --> 00:29:13.120
+to give host permission from the app. So
+
+00:29:13.120 --> 00:29:19.600
+I will go to uh my app. So I will uh
+
+00:29:19.600 --> 00:29:21.919
+just write sudo
+
+00:29:21.919 --> 00:29:24.640
+uh at first I will uh go to my project
+
+00:29:24.640 --> 00:29:28.720
+folder that is core. Okay cd core and
+
+00:29:28.720 --> 00:29:31.840
+here I I have c settings.py. I will add
+
+00:29:31.840 --> 00:29:36.880
+that settings.py sudo nano nano settings
+
+00:29:36.880 --> 00:29:40.559
+uh.py. Okay. I will add this file. Then
+
+00:29:40.559 --> 00:29:43.200
+actually I will
+
+00:29:43.200 --> 00:29:45.840
+go to allowed host this variable allowed
+
+00:29:45.840 --> 00:29:51.120
+host. Okay. So here I will allow all
+
+00:29:51.120 --> 00:29:56.480
+right. So I just controll X. Yes. I will
+
+00:29:56.480 --> 00:30:00.000
+save and enter. Right. So now actually I
+
+00:30:00.000 --> 00:30:02.880
+hopefully it will work. Now you see now
+
+00:30:02.880 --> 00:30:06.159
+you see we have deployed our expected
+
+00:30:06.159 --> 00:30:10.399
+app uh to this uh server uh in AWS
+
+00:30:10.399 --> 00:30:13.200
+Ubuntu server in AWS. Fine. So now
+
+00:30:13.200 --> 00:30:15.840
+actually we will see how actually using
+
+00:30:15.840 --> 00:30:19.120
+NX uh actually without using the port
+
+00:30:19.120 --> 00:30:22.399
+port address actually we can uh access
+
+00:30:22.399 --> 00:30:25.360
+this site. Okay that's why actually we
+
+00:30:25.360 --> 00:30:28.960
+need to use NX. So uh this is a server
+
+00:30:28.960 --> 00:30:32.240
+web server that allows us to redirect
+
+00:30:32.240 --> 00:30:35.360
+the ports right. So uh at first we need
+
+00:30:35.360 --> 00:30:40.559
+to install uh engineext. So if I go to
+
+00:30:40.559 --> 00:30:44.080
+okay so here I need to write at first
+
+00:30:44.080 --> 00:30:47.120
+sudo app update. So to pro give and
+
+00:30:47.120 --> 00:30:49.039
+refresh
+
+00:30:49.039 --> 00:30:51.919
+update fine. So now actually I need to
+
+00:30:51.919 --> 00:30:53.679
+install the engineext. So I will just
+
+00:30:53.679 --> 00:30:57.000
+write sudo
+
+00:30:57.520 --> 00:30:59.120
+sudo
+
+00:30:59.120 --> 00:31:01.760
+uh apt
+
+00:31:01.760 --> 00:31:04.559
+install
+
+00:31:04.559 --> 00:31:08.320
+uh engine next engine next
+
+00:31:08.320 --> 00:31:11.640
+uh y
+
+00:31:12.320 --> 00:31:16.080
+okay uh engineext will be installed in
+
+00:31:16.080 --> 00:31:19.600
+my machine in my uh remote machine cloud
+
+00:31:19.600 --> 00:31:24.240
+machine right so uh if I go to location
+
+00:31:24.240 --> 00:31:27.120
+uh home Okay.
+
+00:31:27.120 --> 00:31:33.840
+Then I I I will just uh see uh ll or ls
+
+00:31:33.840 --> 00:31:38.559
+uh lm. Uh here there is an etc folder.
+
+00:31:38.559 --> 00:31:45.320
+Okay. If I just want to access etc uh cd
+
+00:31:48.960 --> 00:31:52.159
+etc. Okay. So there is an etc folder.
+
+00:31:52.159 --> 00:31:55.440
+Okay. Uh I can now deactivate my uh
+
+00:31:55.440 --> 00:31:57.039
+deactivate
+
+00:31:57.039 --> 00:31:58.960
+uh [snorts]
+
+00:31:58.960 --> 00:32:02.799
+uh my VNV. So I just write deactivate.
+
+00:32:02.799 --> 00:32:06.000
+So you see there is no uh deactivate. I
+
+00:32:06.000 --> 00:32:09.760
+just uh now if you see ll. So here uh I
+
+00:32:09.760 --> 00:32:12.399
+have an etc folder right? So I will I
+
+00:32:12.399 --> 00:32:15.840
+will go to that etc folder and inside
+
+00:32:15.840 --> 00:32:18.320
+folder I have engineext folder. Actually
+
+00:32:18.320 --> 00:32:22.559
+I will go to this location cd uh etc
+
+00:32:22.559 --> 00:32:25.559
+engineext
+
+00:32:25.679 --> 00:32:29.360
+engineext sites available sites
+
+00:32:29.360 --> 00:32:31.760
+available.
+
+00:32:31.760 --> 00:32:34.880
+Okay I will go to this location and uh
+
+00:32:34.880 --> 00:32:37.440
+there is a default file. So I will
+
+00:32:37.440 --> 00:32:42.320
+remove that file. Okay. Uh sudo rm
+
+00:32:42.320 --> 00:32:44.799
+default.
+
+00:32:44.799 --> 00:32:47.919
+So I have removed the default file. Now
+
+00:32:47.919 --> 00:32:52.480
+again actually I will uh rewrite uh the
+
+00:32:52.480 --> 00:32:56.399
+uh I will write the write uh some
+
+00:32:56.399 --> 00:32:58.880
+scripts to that default file. So that I
+
+00:32:58.880 --> 00:33:03.440
+will just write sudo uh pseudo nano
+
+00:33:03.440 --> 00:33:04.960
+nano
+
+00:33:04.960 --> 00:33:07.919
+um default
+
+00:33:07.919 --> 00:33:10.480
+right. So here actually I need to write
+
+00:33:10.480 --> 00:33:13.600
+some code. So I in Google actually I
+
+00:33:13.600 --> 00:33:16.720
+will search uh
+
+00:33:16.720 --> 00:33:22.320
+uh engineext proxy uh nix proxy to port
+
+00:33:22.320 --> 00:33:24.720
+8,000. Okay. If I just give search and
+
+00:33:24.720 --> 00:33:28.640
+uh I will get code to give here or right
+
+00:33:28.640 --> 00:33:31.120
+here. So I will just write this thing.
+
+00:33:31.120 --> 00:33:33.840
+Okay. So this thing I will just write
+
+00:33:33.840 --> 00:33:37.200
+and here I just paste here actually in
+
+00:33:37.200 --> 00:33:40.640
+uh in server name instead of uh my your
+
+00:33:40.640 --> 00:33:43.120
+domain.com I will just give an
+
+00:33:43.120 --> 00:33:46.120
+underscore
+
+00:33:48.080 --> 00:33:50.720
+okay underscore that's it that's enough
+
+00:33:50.720 --> 00:33:54.159
+uh for uh for now okay now if I just
+
+00:33:54.159 --> 00:33:57.120
+controll x and I will just write yes
+
+00:33:57.120 --> 00:34:01.440
+okay so uh this request will be uh
+
+00:34:01.440 --> 00:34:04.159
+served uh to that uh port and
+
+00:34:04.159 --> 00:34:06.399
+automatically actually when actually we
+
+00:34:06.399 --> 00:34:10.240
+will write the IP and we'll get uh the
+
+00:34:10.240 --> 00:34:14.879
+uh website right so okay now now if if I
+
+00:34:14.879 --> 00:34:18.000
+just write uh this IP [gasps]
+
+00:34:18.000 --> 00:34:22.040
+okay this public IP Okay.
+
+00:34:34.560 --> 00:34:39.520
+Okay. This IP uh hopefully uh I will get
+
+00:34:39.520 --> 00:34:44.119
+uh my website.
+
+00:34:46.079 --> 00:34:49.359
+Okay. Welcome to EngineX. Okay. uh
+
+00:34:49.359 --> 00:34:52.960
+because it is now it is now yet loaded.
+
+00:34:52.960 --> 00:34:54.879
+So actually I need to write a command
+
+00:34:54.879 --> 00:34:58.079
+here. So the command should be uh at
+
+00:34:58.079 --> 00:35:01.280
+first I will test sudo
+
+00:35:01.280 --> 00:35:05.040
+uh engineext uh t. So let's see
+
+00:35:05.040 --> 00:35:06.960
+everything is okay. Uh test is
+
+00:35:06.960 --> 00:35:09.920
+successful. No no no issues. So then I
+
+00:35:09.920 --> 00:35:13.040
+just write the command sudo
+
+00:35:13.040 --> 00:35:15.760
+uh system
+
+00:35:15.760 --> 00:35:17.520
+ctl
+
+00:35:17.520 --> 00:35:20.839
+uh restart
+
+00:35:21.119 --> 00:35:22.960
+engineix.
+
+00:35:22.960 --> 00:35:28.160
+Okay. Okay. So now uh if I see you see
+
+00:35:28.160 --> 00:35:32.079
+my uh if I just write uh the IP then I
+
+00:35:32.079 --> 00:35:36.480
+can uh access my website. So I think you
+
+00:35:36.480 --> 00:35:39.680
+enjoyed uh how actually I deployed a
+
+00:35:39.680 --> 00:35:43.839
+Django app uh to the AWS server Ubuntu
+
+00:35:43.839 --> 00:35:47.839
+server right uh okay see you again uh in
+
+00:35:47.839 --> 00:35:50.880
+DevOps course bye.
